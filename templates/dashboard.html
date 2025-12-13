@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* Dashboard Header */
+.dashboard-title {
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 25px;
+}
+
+/* Cards */
+.dashboard-card {
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    margin-bottom: 25px;
+}
+
+/* Table */
+.table {
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.table th {
+    background-color: #0d6efd;
+    color: #fff;
+    text-align: center;
+}
+
+.table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* Status Badges */
+.badge-approved {
+    background-color: #198754;
+}
+
+.badge-pending {
+    background-color: #ffc107;
+    color: #000;
+}
+
+.badge-rejected {
+    background-color: #dc3545;
+}
+
+/* Buttons */
+.btn-lg {
+    border-radius: 30px;
+    padding: 10px 30px;
+}
+
+/* Fade Animation */
+.fade-in {
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<h2 class="dashboard-title fade-in">Dashboard</h2>
+
+{% if current_user.role == 'manager' %}
+
+<div class="dashboard-card fade-in">
+    <h4>Pending Leave Requests</h4>
+    <p class="fs-3 fw-bold text-primary">{{ pending_count }}</p>
+    <a class="btn btn-primary btn-lg mt-2" href="{{url_for('main.dashboard')}}">Manage Leaves</a>
+</div>
+
+{% else %}
+
+<div class="dashboard-card fade-in">
+    <a class="btn btn-success btn-lg mb-4" href="{{url_for('main.apply_leave')}}">Apply Leave</a>
+
+    <h4>Your Leave History</h4>
+
+    <div class="table-responsive mt-3">
+        <table class="table table-bordered table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Type</th>
+                    <th>From</th>
+                    <th>To</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for l in leaves %}
+                <tr>
+                    <td>{{ l.id }}</td>
+                    <td>{{ l.leave_type }}</td>
+                    <td>{{ l.start_date }}</td>
+                    <td>{{ l.end_date }}</td>
+                    <td>
+                        {% if l.status == 'Approved' %}
+                            <span class="badge badge-approved">Approved</span>
+                        {% elif l.status == 'Rejected' %}
+                            <span class="badge badge-rejected">Rejected</span>
+                        {% else %}
+                            <span class="badge badge-pending">Pending</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

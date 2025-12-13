@@ -4,6 +4,7 @@ from app.forms import *
 from werkzeug.security import generate_password_hash, check_password_hash
 from app.extenshions import *
 from flask_login import login_required, current_user
+from datetime import datetime
 
 main = Blueprint("main", __name__)
 
@@ -52,7 +53,7 @@ def leave_list():
 @main.route("/approve/<int:id>")
 @login_required
 def approve(id):
-    if current_user.role != "manager":
+    if current_user.role not in ["manager", "HR"]:
         flash("Unauthorized!", "danger")
         return redirect(url_for("main.leave_list"))
 
@@ -67,7 +68,7 @@ def approve(id):
 @main.route("/reject/<int:id>")
 @login_required
 def reject(id):
-    if current_user.role != "manager":
+    if current_user.role not in ["manager", "HR"]:
         flash("Unauthorized!", "danger")
         return redirect(url_for("main.leave_list"))
 

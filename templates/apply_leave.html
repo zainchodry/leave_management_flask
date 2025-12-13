@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+/* Apply Leave Card */
+.apply-card {
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    max-width: 600px;
+    margin: auto;
+    animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Title */
+.apply-card h2 {
+    font-weight: 700;
+    color: #0d6efd;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+/* Inputs */
+.apply-card .form-control,
+.apply-card .form-select {
+    border-radius: 10px;
+    padding: 10px 15px;
+}
+
+/* Button */
+.apply-card .btn {
+    border-radius: 30px;
+    padding: 10px 30px;
+}
+
+/* Fade animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+
+<div class="apply-card">
+
+    <h2>Apply for Leave</h2>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <div class="mb-3">
+            {{ form.leave_type.label(class="form-label") }}
+            {{ form.leave_type(class="form-select") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.start_date.label(class="form-label") }}
+            {{ form.start_date(class="form-control") }}
+        </div>
+
+        <div class="mb-3">
+            {{ form.end_date.label(class="form-label") }}
+            {{ form.end_date(class="form-control") }}
+        </div>
+
+        <div class="mb-4">
+            {{ form.reason.label(class="form-label") }}
+            {{ form.reason(class="form-control", rows=4) }}
+        </div>
+
+        <div class="d-grid">
+            <button class="btn btn-success btn-lg">Apply Leave</button>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
